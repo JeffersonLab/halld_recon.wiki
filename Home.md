@@ -1,9 +1,12 @@
 Welcome to the halld_recon wiki!
 # Basics
-halld_recon is a software package based on JANA and written in C++. It contains a collection of libraries that allow the reconstruction of charged particle tracks and neutral particle showers based on real data provided by the HallD DAQ system in EVIO format or from Monte Carlo simulations in hddm format. The two main executables are hd_anal and hd_root.
+halld_recon is a software package based on JANA and written in C++. It contains a collection of libraries that allow the reconstruction of charged particle tracks and neutral particle showers based on real data provided by the HallD DAQ system in EVIO format or from Monte Carlo simulations in hddm format. The two main executables are hd_ana and hd_root.
 
-## The plugin concept
-There are two basic types of plugins, _**Factory plugins**_ and _**regular plugins**_. While Factory plugins are compiled and organized in libraries and linked directly into the executables and as such directly accessible by the user the use of regular plugins need to be explicitly requested by the user on the command line.
+## Libraries and plugins
+The code is organized into _**libraries**_ and _**plugins**_. The libraries contain the core reconstruction code and are statically linked into most of the halld_recon executables (e.g. _hd_root_). Each major detector system has its own library, but there are also libraries dedicated to _TRACKING_, _PID_, etc... Plugins are pieces of code that tend to be the consumers of the reconstructed data objects. These are primarily used for creating histograms and trees. When running a _halld_recon_ executable, plugins are requested by the user on the command line.
+
+## Factories and Processors
+Roughly speaking, algorithms used in the reconstruction are contained in C++ classes JANA calls _Factories_. The libraries mentioned above mainly contain factories. These factory classes produce various types of reconstructed data objects. These data objects are then used by JANA _Processors_. The plugins mainly contain processors.
 
 ### Factory Plugins
 Examples of Factory plugins can be found in src/libraries/ where the plugins are separated by their main task like handling the data from the forward calorimeter FCAL. A skeleton of a Factory plugin is created with the perl script  _mkfactory_plugin_. It will create a header file ".h" and a ".cc" program file. In addition the hooks for this Factory plugin need to be added to the factory initialization file AAAA_init.cc where AAAA represents the library name.
