@@ -22,3 +22,12 @@ Particle reconstruction based on raw detector data is performed in several steps
 In a first step particle [**tracks**](https://github.com/JeffersonLab/halld_recon/tree/master/src/libraries/TRACKING) are reconstructed based on data from the [**CDC**](https://github.com/JeffersonLab/halld_recon/tree/master/src/libraries/CDC) and the [**FDC**](https://github.com/JeffersonLab/halld_recon/tree/master/src/libraries/FDC), particle showers are reconstructed based on data from the [**BCAL**](https://github.com/JeffersonLab/halld_recon/tree/master/src/libraries/BCAL) and [**FCAL**](https://github.com/JeffersonLab/halld_recon/tree/master/src/libraries/FCAL) respectively and timing data points are reconstructed from [**TOF**](https://github.com/JeffersonLab/halld_recon/tree/master/src/libraries/TOF) data and [**StartCounter**](https://github.com/JeffersonLab/halld_recon/tree/master/src/libraries/START_COUNTER) data. The latter requires information from tracking results.
 
 In a second step the reconstructed charged tracks are matched to showers in the calorimeters resulting in a list of showers that can not be associated with charged tracks and as such are referred to as "neutral showers" caused by photons or neutrons most likely.
+
+### Tracking
+
+### Shower Reconstruction
+
+#### BCAL shower reconstruction
+
+#### FCAL shower reconstruction
+ 
